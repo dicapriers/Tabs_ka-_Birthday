@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Bestfriend 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --heart-pink: #ff85a1;
+            --bg-gradient: linear-gradient(180deg, #fff0f3 0%, #ffc2d1 100%);
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-gradient);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            border-radius: 30px;
+            border: 2px solid white;
+            box-shadow: 0 15px 35px rgba(255, 133, 161, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--heart-pink);
+            font-size: 2.8rem;
+            margin: 10px 0;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            font-weight: 500;
+            color: #ff4d6d;
+            background: rgba(255, 77, 109, 0.1);
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+
+        .btn-celebrate {
+            background: var(--heart-pink);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 133, 161, 0.4);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+        }
+
+        .btn-celebrate:hover {
+            transform: scale(1.05);
+            background: #ff4d6d;
+        }
+
+        .distance-tag {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile-icon">📱✨💻</div>
+        <h1>Happy Birthday Tabs!</h1>
+        
+        <div class="message">
+            To the person who is only a <span class="highlight">screen away</span> but closer to my heart than anyone. 
+            <br><br>
+            Distance might mean we can't share a physical cake today, but it doesn't stop me from celebrating the 
+            incredible person you are. Thank you for everything,special bole to meri har ek bakwas sunne ke liye .Allah apko humesha kamyabi de aur apke poore sapne sach ho INSHALLAH..
+        </div>
+
+        <button class="btn-celebrate" onclick="fireHearts()">Tap kr Choti 5ft !</button>
+        
+        <div class="distance-tag">Miles apart, but always connected</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Automatic launch on load
+        window.onload = () => {
+            setTimeout(fireHearts, 700);
+        };
+
+        function fireHearts() {
+            const duration = 2000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // Heart shapes & standard confetti
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#ff85a1', '#ff4d6d', '#fff']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#ff85a1', '#ff4d6d', '#fff']
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
